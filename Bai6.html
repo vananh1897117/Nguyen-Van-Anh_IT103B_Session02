@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let bookName = prompt("Nhập tên sách:");
+      let borrowName = prompt("Nhập tên người mượn:");
+      let bookStatus = prompt("Nhập tình trạng sách (có sẵn / đã mượn / không có sẵn):",);
+      let borrowDay = Number(prompt("Nhập số ngày mượn:"));
+      let libraryCard = prompt("Bạn có thẻ thư viện không? (có / không)");
+
+      // Kiểm tra các tình huống
+      if (bookStatus === "có sẵn" && libraryCard === "có") {
+        console.log("Chúc mừng, bạn có thể mượn sách này");
+      } else if (bookStatus === "đã mượn" && borrowDay > 30) {
+        if (libraryCard === "có") {
+          console.log("Sách đang được mượn, vui lòng đợi đến khi trả lại");
+        } else {
+          console.log("Bạn không thể mượn sách nếu không có thẻ thư viện");
+        }
+      } else if (bookStatus === "không có sẵn") {
+        console.log(
+          "Sách này hiện tại không có sẵn trong thư viện, bạn có thể đăng ký mượn sau",
+        );
+      } else {
+        console.log("Thông tin không hợp lệ, vui lòng nhập lại");
+      }
+    </script>
+  </body>
+</html>
